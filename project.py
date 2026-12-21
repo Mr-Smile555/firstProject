@@ -13,28 +13,37 @@ if age >= 18:
     if wants_to_play == "yes":
         print(f"you are starting with {health} health")
         print("let`s play!")
-        left_or_right = input("first choice... left or right (left/right)?")
+        left_or_right = input("first choice... left or right (left/right)?").lower()
         if left_or_right == "left":
-            ans = input("you came to a lake... do you swim across or go around (across/around)?")
+            ans = input("you came to a lake... do you swim across or go around (across/around)?").lower()
             if ans == "around":
-                print("you went around and reached the other side og the lake.")
+                print("you went around and reached the other side of the lake.")
+
 
             elif ans == "across":
                 print("you managed to get across, but were bit by a fish and lost 5 health.")
                 health -= 5
                 print(f"you now have {health} health.")
 
-                ans = input("you notced a house and a river. which do you go to (house/river)? ")
-                if ans == "house":
-                    print("you go to the house and are greeted by the owner. he doesn't like you and you lose 5 health.")
-                    health -= 5
+            else:
+                 print("play again you loser.")
+                 exit()
+            ans = input("you notced a house and a river. which do you go to (house/river)? ").lower()   
+            if ans == "house":
+                print("you go to the house and are greeted by the owner. he doesn't like you and you lose 5 health.")
+                health -= 5
+
+                if health <=0:
+                    print("you now have 0 health and you lose the game.")
+
                 else:
-                    print("you fell in the river and lost 5 health.")
-                    health -= 5
+                    print("you have survived and you win the game!")
+
+            elif ans == "river":
+                print("you fell in the river and lost.")
 
             else:
-                print("not a valid option. you lose!")
-
+                print("not a valid option you lose.") 
 
         elif left_or_right == "right":
             print("")
