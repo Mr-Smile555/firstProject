@@ -71,14 +71,25 @@ if age >= 18:
             elif ans == "ignore":
                 print("the stranger curses you and you lose 5 health.")
                 health -= 5
+                print(f"you now have {health} health.")
                 
                 ans = input("you can run or hide (run/hide)?").lower()
                 if ans == "run":
-                    print("if your health is still above 0, you survive; if 0 or less, you lose.")
+                    print("while running away, you trip and fall hard. you lose 5 health.")
+                    health -= 5
+                    
+                    if health > 0:
+                        print("you run as fast as you can and escape! You survive and win the game!")
+                    else:
+                        print("you are too weak to run away. You collapse and lose the game.")
+
                 elif ans == "hide":
-                    print("You wait until they leave and lose the trail(game over or narrow escape).")
+                    print("you hide behind a tree, but the stranger finds you. Game over!")
                 else:
                     print("not a valid option. you lose!. play again....")
+
+            else:
+                print("not a valid option. you lose! play again....")
         else:
             print("not a valid option. you lose!")
 
