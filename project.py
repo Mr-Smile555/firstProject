@@ -10,9 +10,11 @@ health = 10
 if age >= 18:
     print("you are old enough to play this game!")
     wants_to_play = input("do you want to play? (yes/no) ").lower()
+
     if wants_to_play == "yes":
         print(f"you are starting with {health} health")
         print("let`s play!")
+
         left_or_right = input("first choice... left or right (left/right)?").lower()
         if left_or_right == "left":
             ans = input("you came to a lake... do you swim across or go around (across/around)?").lower()
@@ -46,9 +48,25 @@ if age >= 18:
                 print("not a valid option you lose.") 
 
         elif left_or_right == "right":
-            print("")
+            
+            ans = input("A cloaked stranger blocks your path and offers you a deal. do you talk or ignore him(talk/ignore)?").lower()
+            if ans == "talk":
+                print("the stranger gives you a potion that increases your health by 5.")
+                health += 5
+                print(f"you now have {health} health.")
 
+                ans = input("You find a locked gate and a side alley(gate/alley)?").lower()
+                if ans == "gate":
+                    print("you force it open, lose 5 health, and escape.")
+                    health -= 5
+                    print(f"you now have {health} health. but hopefully you escape.")
 
+                elif ans == "alley":
+                    print("You slip through safely and win the game!")
+
+        
+            elif ans == "ignore":
+                print("you ignore the stranger and continue on your path.")
         else:
             print("not a valid option. you lose!")
 
