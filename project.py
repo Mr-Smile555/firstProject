@@ -64,9 +64,21 @@ if age >= 18:
                 elif ans == "alley":
                     print("You slip through safely and win the game!")
 
+                else:
+                    print("not a valid option. you lose!. play again....")
+
         
             elif ans == "ignore":
-                print("you ignore the stranger and continue on your path.")
+                print("the stranger curses you and you lose 5 health.")
+                health -= 5
+                
+                ans = input("you can run or hide (run/hide)?").lower()
+                if ans == "run":
+                    print("if your health is still above 0, you survive; if 0 or less, you lose.")
+                elif ans == "hide":
+                    print("You wait until they leave and lose the trail(game over or narrow escape).")
+                else:
+                    print("not a valid option. you lose!. play again....")
         else:
             print("not a valid option. you lose!")
 
