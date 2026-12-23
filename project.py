@@ -60,6 +60,7 @@ if age >= 18:
 
                 if health <=0:
                     print("you now have 0 health and you lose the game.")
+                    exit()
 
                 else:
                     print("you have survived and you win the game!")
