@@ -1,12 +1,28 @@
+from turtle import right
+
+
 print("welcome to my first game")
 
+# enter your name and age
 name = input("what is your name? ")
 age = int(input("what is your age? "))
 
 print(f"hello {name}, you are {age} years old!")
 
-health = 10
+health = 0
 
+# first you need to choose your level
+level = input("choose your level (easy/hard): ").lower()
+if level == "easy":
+    health = 15
+    print("you have chosen easy mode. you will start with 15 health.")
+elif level == "hard":
+    health = 5
+    print("you have chosen hard mode. you will start with 5 health")
+else:
+    health = 10
+
+# the game start here
 if age >= 18:
     print("you are old enough to play this game!")
     wants_to_play = input("do you want to play? (yes/no) ").lower()
@@ -16,6 +32,8 @@ if age >= 18:
         print("let`s play!")
 
         left_or_right = input("first choice... left or right (left/right)?").lower()
+
+        # left side start here
         if left_or_right == "left":
             ans = input("you came to a lake... do you swim across or go around (across/around)?").lower()
             if ans == "around":
@@ -26,6 +44,11 @@ if age >= 18:
                 print("you managed to get across, but were bit by a fish and lost 5 health.")
                 health -= 5
                 print(f"you now have {health} health.")
+                if health <= 0:
+                    print("you lose the game!")
+                    exit()
+                else:
+                    print("you can continue")
 
             else:
                  print("play again you loser.")
@@ -46,7 +69,9 @@ if age >= 18:
 
             else:
                 print("not a valid option you lose.") 
+                
 
+        # right side start here
         elif left_or_right == "right":
             
             ans = input("A cloaked stranger blocks your path and offers you a deal. do you talk or ignore him(talk/ignore)?").lower()
