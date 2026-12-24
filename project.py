@@ -135,6 +135,6 @@ if age >= 18:
 
 
     else:
-        print("are you dumb?!")
+        print("are you dumb or what?!")
 else:
     print("you are not old enough to play this game!")
